@@ -12,22 +12,22 @@
 # 📑 Table of Contents
 
 1. [Linear Regression](#1-what-is-linear-regression)
-2. [Simple vs Multiple Linear Regression](#2-what-is-the-difference-between-simple-and-multiple-linear-regression)
+2. [Simple vs Multiple Linear Regression](#2-simple-vs-multiple-linear-regression)
 3. [Slope and Intercept](#3-what-are-slope-and-intercept)
 4. [Residual](#4-what-is-a-residual)
 5. [Ordinary Least Squares (OLS)](#5-what-is-ordinary-least-squares-ols)
-6. [OLS vs Gradient Descent](#6-what-is-the-difference-between-ols-and-gradient-descent)
+6. [OLS vs Gradient Descent](#6-difference-between-ols-and-gradient-descent)
 7. [Cost Function and MSE](#7-what-is-a-cost-function-and-mse)
 8. [Gradient Descent](#8-what-is-gradient-descent)
-9. [Regression Evaluation Metrics](#9-what-are-regression-evaluation-metrics)
+9. [Regression Evaluation Metrics](#9-regression-evaluation-metrics)
 10. [R² Score](#10-what-is-r²-score)
 11. [Adjusted R²](#11-what-is-adjusted-r²)
 12. [Multiple Linear Regression](#12-what-is-multiple-linear-regression)
 13. [Polynomial Regression](#13-what-is-polynomial-regression)
-14. [Model Training – fit()](#14-what-is-the-purpose-of-fit)
-15. [Model Prediction – predict()](#15-what-is-the-purpose-of-predict)
+14. [Model Training – fit()](#14-what-is-model-fit)
+15. [Model Prediction – predict()](#15-what-is-model-predict)
 16. [Interview Practice MCQs](#16-interview-practice-mcqs)
-17. [Important Formulas Cheat Sheet](#17-important-regression-formulas-cheat-sheet)
+17. [Important Formulas Cheat Sheet](#17-important-regression-formulas)
 18. [Interview Preparation Checklist](#18-interview-preparation-checklist)
 
 ---
@@ -48,9 +48,7 @@ Input values ఆధారంగా Salary, House Price వంటి continuous n
 
 ### 🧮 Mathematical Formula
 
-\[
-\hat{y} = \beta_0 + \beta_1x
-\]
+**ŷ = β₀ + β₁x**
 
 | Symbol | Meaning |
 |---|---|
@@ -77,15 +75,13 @@ Assume:
 
 Regression equation:
 
-\[
-\hat{y} = 2 + 1x
-\]
+**ŷ = 2 + 1x**
 
 For 6 years of experience:
 
-\[
-\hat{y} = 2 + (1 \times 6) = 8
-\]
+**ŷ = 2 + (1 × 6)**
+
+**ŷ = 8**
 
 **Predicted Salary = ₹8 Lakhs**
 
@@ -113,7 +109,7 @@ Linear Regression is used when the target variable is continuous and numerical.
 
 ---
 
-# 2. What is the Difference Between Simple and Multiple Linear Regression?
+# 2. Simple vs Multiple Linear Regression
 
 ### 💡 Interview Question
 
@@ -138,25 +134,21 @@ Multiple Linear Regression uses two or more independent variables to predict an 
 
 **Simple Linear Regression**
 
-\[
-\hat{y} = \beta_0 + \beta_1x
-\]
+`ŷ = β₀ + β₁x`
 
 **Multiple Linear Regression**
 
-\[
-\hat{y} = \beta_0 + \beta_1x_1 + \beta_2x_2
-\]
+`ŷ = β₀ + β₁x₁ + β₂x₂`
 
 ### 📊 Example
 
-Simple Linear Regression:
+**Simple Linear Regression**
 
 ```text
-Experience → Salary
+Experience → Model → Salary
 ```
 
-Multiple Linear Regression:
+**Multiple Linear Regression**
 
 ```text
 Experience ──┐
@@ -208,9 +200,7 @@ Multiple Linear Regression లో రెండు లేదా అంతకం�
 
 ### 🧮 Formula
 
-\[
-\hat{y} = \beta_0 + \beta_1x
-\]
+`ŷ = β₀ + β₁x`
 
 ### 📊 Example
 
@@ -252,9 +242,9 @@ It helps measure the prediction error for an individual observation.
 
 ### 🧮 Formula
 
-\[
-e = y - \hat{y}
-\]
+**Residual = Actual Value - Predicted Value**
+
+`e = y - ŷ`
 
 ### 📊 Example
 
@@ -310,17 +300,11 @@ OLS helps find the best slope and intercept for a regression line.
 
 **Slope:**
 
-\[
-\beta_1 =
-\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}
-{\sum (x_i-\bar{x})^2}
-\]
+`β₁ = Σ[(xᵢ - x̄)(yᵢ - ȳ)] / Σ(xᵢ - x̄)²`
 
 **Intercept:**
 
-\[
-\beta_0 = \bar{y} - \beta_1\bar{x}
-\]
+`β₀ = ȳ - β₁x̄`
 
 ### 📊 Example Dataset
 
@@ -332,31 +316,21 @@ OLS helps find the best slope and intercept for a regression line.
 
 Mean values:
 
-\[
-\bar{x} = 2
-\]
+`x̄ = (1 + 2 + 3) / 3 = 2`
 
-\[
-\bar{y} = 5
-\]
+`ȳ = (3 + 5 + 7) / 3 = 5`
 
-Slope:
+**Slope:**
 
-\[
-\beta_1 = \frac{4}{2} = 2
-\]
+`β₁ = 4 / 2 = 2`
 
-Intercept:
+**Intercept:**
 
-\[
-\beta_0 = 5 - (2 \times 2) = 1
-\]
+`β₀ = 5 - (2 × 2) = 1`
 
-Final Regression Equation:
+**Final Regression Equation:**
 
-\[
-\hat{y} = 1 + 2x
-\]
+`ŷ = 1 + 2x`
 
 ### 💻 Python Implementation From Scratch
 
@@ -410,7 +384,7 @@ OLS అనేది best-fit regression line కనుగొనడానిక�
 
 ---
 
-# 6. What is the Difference Between OLS and Gradient Descent?
+# 6. Difference Between OLS and Gradient Descent
 
 ### 💡 Interview Question
 
@@ -428,16 +402,12 @@ Gradient Descent is an iterative optimization algorithm that updates parameters 
 |---|---|
 | Least-squares solution | Iterative optimization |
 | Finds coefficients mathematically | Updates parameters repeatedly |
-| Used by LinearRegression | Used by SGDRegressor |
+| Commonly used by LinearRegression | Used by SGDRegressor |
 | Minimizes squared errors | Minimizes a cost function |
 
 ### 🧮 Gradient Descent Formula
 
-\[
-\theta_{new} =
-\theta_{old} -
-\alpha \frac{\partial J}{\partial \theta}
-\]
+`θ_new = θ_old - α × (∂J / ∂θ)`
 
 ### 📖 Telugu Explanation
 
@@ -461,9 +431,7 @@ Mean Squared Error (MSE) calculates the average of squared differences between a
 
 ### 🧮 Formula
 
-\[
-MSE = \frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
-\]
+`MSE = (1/n) × Σ(yᵢ - ŷᵢ)²`
 
 ### 📊 Manual Calculation
 
@@ -473,31 +441,23 @@ MSE = \frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
 | 20 | 22 | -2 | 4 |
 | 30 | 27 | 3 | 9 |
 
-\[
-MSE = \frac{4+4+9}{3}
-\]
+`MSE = (4 + 4 + 9) / 3`
 
-\[
-MSE = 5.67
-\]
+`MSE = 5.67`
 
 ### ❓ Why do we square errors?
 
 Suppose errors are 2 and -2.
 
-Without squaring:
+**Without squaring:**
 
-\[
-2 + (-2) = 0
-\]
+`2 + (-2) = 0`
 
 Errors cancel each other.
 
-After squaring:
+**After squaring:**
 
-\[
-2^2 + (-2)^2 = 8
-\]
+`2² + (-2)² = 4 + 4 = 8`
 
 Therefore, positive and negative errors do not cancel each other.
 
@@ -554,9 +514,7 @@ Gradient Descent is an optimization algorithm that repeatedly updates model para
 
 ### 🧮 Formula
 
-\[
-\theta_{new} = \theta_{old} - \alpha \times Gradient
-\]
+`θ_new = θ_old - α × Gradient`
 
 Where:
 
@@ -575,13 +533,9 @@ Assume:
 - Learning rate = 0.1
 - Gradient = 4
 
-\[
-\theta_{new} = 2 - (0.1 \times 4)
-\]
+`θ_new = 2 - (0.1 × 4)`
 
-\[
-\theta_{new} = 1.6
-\]
+`θ_new = 1.6`
 
 ### 💻 Python Implementation
 
@@ -634,7 +588,7 @@ Gradient Descent అనేది model error తగ్గించడాని�
 
 ---
 
-# 9. What are Regression Evaluation Metrics?
+# 9. Regression Evaluation Metrics
 
 ### 💡 Interview Question
 
@@ -656,7 +610,7 @@ They measure the difference between actual values and predicted values.
 | R² | Coefficient of Determination | Compares model with mean baseline |
 | Adjusted R² | Adjusted R-Squared | Accounts for feature count |
 
-### 9.1 MAE – Mean Absolute Error
+## 9.1 MAE – Mean Absolute Error
 
 **Answer:**
 
@@ -664,15 +618,11 @@ MAE calculates the average absolute difference between actual and predicted valu
 
 **Formula:**
 
-\[
-MAE = \frac{1}{n}\sum |y_i-\hat{y}_i|
-\]
+`MAE = (1/n) × Σ|yᵢ - ŷᵢ|`
 
 **Example:**
 
-\[
-MAE = \frac{2+2+3}{3} = 2.33
-\]
+`MAE = (2 + 2 + 3) / 3 = 2.33`
 
 **Python:**
 
@@ -692,7 +642,7 @@ print("MAE:", mae)
 
 **Telugu:** Average గా prediction ఎంత తప్పుగా ఉందో MAE తెలియజేస్తుంది.
 
-### 9.2 MSE – Mean Squared Error
+## 9.2 MSE – Mean Squared Error
 
 **Answer:**
 
@@ -700,9 +650,7 @@ MSE calculates the average squared difference between actual and predicted value
 
 **Formula:**
 
-\[
-MSE = \frac{1}{n}\sum(y_i-\hat{y}_i)^2
-\]
+`MSE = (1/n) × Σ(yᵢ - ŷᵢ)²`
 
 **Python:**
 
@@ -716,7 +664,7 @@ print("MSE:", mse)
 
 **Telugu:** పెద్ద prediction errors కి ఎక్కువ penalty ఇవ్వడానికి MSE ఉపయోగిస్తాం.
 
-### 9.3 RMSE – Root Mean Squared Error
+## 9.3 RMSE – Root Mean Squared Error
 
 **Answer:**
 
@@ -724,15 +672,11 @@ RMSE is the square root of MSE. It expresses the prediction error in the origina
 
 **Formula:**
 
-\[
-RMSE = \sqrt{MSE}
-\]
+`RMSE = √MSE`
 
 **Example:**
 
-\[
-RMSE = \sqrt{5.6667} = 2.38
-\]
+`RMSE = √5.6667 = 2.38`
 
 **Python:**
 
@@ -744,7 +688,7 @@ print("RMSE:", rmse)
 
 **Telugu:** MSE కి square root తీసుకుంటే RMSE వస్తుంది. ఇది original target unit లో error చూపిస్తుంది.
 
-### 9.4 R² – Coefficient of Determination
+## 9.4 R² – Coefficient of Determination
 
 **Answer:**
 
@@ -752,9 +696,7 @@ R² measures how well the model performs compared with predicting the mean of th
 
 **Formula:**
 
-\[
-R^2 = 1 - \frac{SS_{res}}{SS_{tot}}
-\]
+`R² = 1 - (SS_res / SS_tot)`
 
 **Python:**
 
@@ -798,9 +740,7 @@ Yes. R² can be negative when a regression model performs worse than predicting 
 
 ### 🧮 Formula
 
-\[
-R^2 = 1 - \frac{SS_{res}}{SS_{tot}}
-\]
+`R² = 1 - (SS_res / SS_tot)`
 
 ### 📖 Telugu Explanation
 
@@ -824,10 +764,7 @@ It helps assess whether adding features actually improves a multiple regression 
 
 ### 🧮 Formula
 
-\[
-R^2_{adj} =
-1 - \frac{(1-R^2)(n-1)}{n-p-1}
-\]
+`Adjusted R² = 1 - [(1 - R²) × (n - 1) / (n - p - 1)]`
 
 Where:
 
@@ -879,18 +816,13 @@ Multiple Linear Regression is a supervised learning algorithm that predicts a co
 
 ### 🧮 Formula
 
-\[
-\hat{y} =
-\beta_0 + \beta_1x_1 + \beta_2x_2
-\]
+`ŷ = β₀ + β₁x₁ + β₂x₂`
 
 ### 📊 Example
 
 Assume learned equation:
 
-\[
-\hat{y} = 2 + 1.5x_1 + 0.5x_2
-\]
+`ŷ = 2 + 1.5x₁ + 0.5x₂`
 
 Where:
 
@@ -899,13 +831,9 @@ Where:
 
 Calculation:
 
-\[
-\hat{y} = 2 + (1.5 \times 3) + (0.5 \times 4)
-\]
+`ŷ = 2 + (1.5 × 3) + (0.5 × 4)`
 
-\[
-\hat{y} = 8.5
-\]
+`ŷ = 8.5`
 
 ### 💻 Python Implementation
 
@@ -951,27 +879,21 @@ Polynomial Regression is a regression technique used to model curved relationshi
 
 ### 🧮 Formula
 
-\[
-\hat{y} = \beta_0 + \beta_1x + \beta_2x^2
-\]
+`ŷ = β₀ + β₁x + β₂x²`
 
 ### 📊 Example
 
 Assume:
 
-\[
-\hat{y} = 1 + 2x + 3x^2
-\]
+`ŷ = 1 + 2x + 3x²`
 
 When X = 2:
 
-\[
-\hat{y} = 1 + 2(2) + 3(2^2)
-\]
+`ŷ = 1 + 2(2) + 3(2²)`
 
-\[
-\hat{y} = 17
-\]
+`ŷ = 1 + 4 + 12`
+
+`ŷ = 17`
 
 ### 💻 Python Implementation
 
@@ -1014,7 +936,7 @@ PolynomialFeatures కొత్త mathematical features create చేస్త�
 
 ---
 
-# 14. What is the Purpose of fit()?
+# 14. What is Model.fit()?
 
 ### 💡 Interview Question
 
@@ -1040,7 +962,7 @@ fit() method training dataset ఉపయోగించి model కి patterns 
 
 ---
 
-# 15. What is the Purpose of predict()?
+# 15. What is Model.predict()?
 
 ### 💡 Interview Question
 
@@ -1125,22 +1047,40 @@ Test your Machine Learning knowledge.
 
 ---
 
-# 17. Important Regression Formulas Cheat Sheet
+# 17. Important Regression Formulas
 
 | Concept | Formula |
 |---|---|
-| Simple Regression | ŷ = β₀ + β₁x |
-| Multiple Regression | ŷ = β₀ + β₁x₁ + β₂x₂ |
-| Residual | y - ŷ |
-| OLS | Minimize Σ(y - ŷ)² |
-| Slope | Σ((x-x̄)(y-ȳ)) / Σ(x-x̄)² |
-| Intercept | ȳ - β₁x̄ |
-| MSE | Mean((y - ŷ)²) |
-| MAE | Mean(\|y - ŷ\|) |
-| RMSE | √MSE |
-| R² | 1 - SSres/SStot |
-| Gradient Descent | θ - α × Gradient |
-| Polynomial Regression | β₀ + β₁x + β₂x² |
+| Simple Regression | `ŷ = β₀ + β₁x` |
+| Multiple Regression | `ŷ = β₀ + β₁x₁ + β₂x₂` |
+| Residual | `e = y - ŷ` |
+| OLS | `Minimize Σ(yᵢ - ŷᵢ)²` |
+| Slope | `Σ[(xᵢ-x̄)(yᵢ-ȳ)] / Σ(xᵢ-x̄)²` |
+| Intercept | `β₀ = ȳ - β₁x̄` |
+| MSE | `(1/n) × Σ(yᵢ - ŷᵢ)²` |
+| MAE | `(1/n) × Σ|yᵢ - ŷᵢ|` |
+| RMSE | `√MSE` |
+| R² | `1 - (SS_res / SS_tot)` |
+| Adjusted R² | `1 - [(1-R²)(n-1)/(n-p-1)]` |
+| Gradient Descent | `θ_new = θ_old - α × Gradient` |
+| Polynomial Regression | `β₀ + β₁x + β₂x²` |
+
+### 🔤 Mathematical Symbols Reference
+
+| Symbol | Meaning |
+|---|---|
+| β | Regression coefficient |
+| β₀ | Intercept |
+| β₁ | Slope |
+| ŷ | Predicted value |
+| y | Actual value |
+| x | Input feature |
+| x̄ | Mean of X |
+| ȳ | Mean of Y |
+| Σ | Summation |
+| α | Learning rate |
+| θ | Model parameter |
+| √ | Square root |
 
 ---
 
@@ -1213,4 +1153,3 @@ If you find these notes helpful:
 **Happy Learning & Happy Coding!** 🐍
 
 **Author:** Machine Learning Interview Preparation Notes
-
